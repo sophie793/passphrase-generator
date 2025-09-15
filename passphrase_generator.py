@@ -58,7 +58,7 @@ class App(tkinter.Tk):
                                     text = 'Copy',
                                     command = self.copyPassphraseMethod
                                   )
-        self.loadPassphraseFileFromPath('eff_large_wordlist.txt')
+        self.loadPassphraseFile('eff_large_wordlist.txt')
 
         # Placing widgets
 
@@ -162,21 +162,27 @@ class App(tkinter.Tk):
     def numberOfWords(self, n):
         self.numberOfWordsIntVar.set(n)
 
-    def loadPassphraseFileFromPath(self, filePath):
-        '''Loads passphrase file given its path.  Returns self.'''
+    def loadPassphraseFile(self, filePath):
+        '''Loads passphrase file.  Returns self.'''
         with open(filePath, 'r') as passphrase_file:
-            self.loadPassphraseFileFromOpenedFile(passphrase_file)
+            EOF = False
+            
+            line = passphrase_file.readline()
+            if line != '':
+                line_part = line.split()
+                self.numberOfDice = len(line_part[0])
+                self.wordList.setdefault(int(line_part[0]), line_part[1])
+            else:
+                EOF = True
 
-        return self
+            while not EOF:
+                line = passphrase_file.readline()
 
-    def loadPassphraseFileFromOpenedFile(self, openedFile):
-        '''Loads passphrase file given the opened file.  Returns self.'''
-        with openedFile as passphrase_file:
-            lines = passphrase_file.readlines()
-            self.numberOfDice = len(lines[0].split()[0])
-            for line in lines:
-                line = line.split()
-                self.wordList.setdefault(int(line[0]), line[1])
+                if line != '':
+                    line_part = line.split()
+                    self.wordList.setdefault(int(line_part[0]), line_part[1])
+                else:
+                    EOF = True
             self.passphraseFileNameStringVar.set(passphrase_file.name)
 
         return self
