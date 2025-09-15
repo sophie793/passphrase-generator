@@ -14,7 +14,8 @@
     along with Passphrase generator.  If not, see <https://www.gnu.org/licenses/>.
 '''
 
-import tkinter, math, tkinter.filedialog as fileDialog, random
+import tkinter, math, random
+from tkinter import filedialog
 
 class App(tkinter.Tk):
     '''I represent the Passphrase generator application.'''
@@ -57,7 +58,7 @@ class App(tkinter.Tk):
                                     text = 'Copy',
                                     command = self.copyPassphraseMethod
                                   )
-        self.loadPassphraseFile('eff_large_wordlist.txt')
+        self.loadPassphraseFileFromPath('eff_large_wordlist.txt')
 
         # Placing widgets
 
@@ -113,16 +114,22 @@ class App(tkinter.Tk):
         return self.__changePassphraseFileMethod
     
     def __changePassphraseFileMethod(self):
-        self.loadPassphraseFile(fileDialog.askopenfilename())
+        self.loadPassphraseFile(filedialog.askopenfilename())
         return self
 
     def __generatePassphraseMethod(self):
         passphrase = ''
-        for i in range(self.numberOfWords):
+        for i in range(self.numberOfWords-1):
             index = 0
             for i in range(self.numberOfDice):
                 index = index * 10 + random.randint(1, 6)
             passphrase = passphrase + self.wordList.get(index) + ' '
+
+        index = 0
+        for i in range(self.numberOfDice):
+            index = index * 10 + random.randint(1, 6)
+        passphrase = passphrase + self.wordList.get(index)
+
         self.passphraseLabelStringVar.set(passphrase)
         
         return self
@@ -155,9 +162,16 @@ class App(tkinter.Tk):
     def numberOfWords(self, n):
         self.numberOfWordsIntVar.set(n)
 
-    def loadPassphraseFile(self, filePath):
-        '''Loads passphrase file.  Returns self.'''
+    def loadPassphraseFileFromPath(self, filePath):
+        '''Loads passphrase file given its path.  Returns self.'''
         with open(filePath, 'r') as passphrase_file:
+            self.loadPassphraseFileFromOpenedFile(passphrase_file)
+
+        return self
+
+    def loadPassphraseFileFromOpenedFile(self, openedFile):
+        '''Loads passphrase file given the opened file.  Returns self.'''
+        with openedFile as passphrase_file:
             lines = passphrase_file.readlines()
             self.numberOfDice = len(lines[0].split()[0])
             for line in lines:
