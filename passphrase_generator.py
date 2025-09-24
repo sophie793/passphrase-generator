@@ -1,4 +1,4 @@
-''' Copyright (C) 2025 Avishek Gorai
+''' Copyright (C) 2025 Avishek Gorai avishekgorai@myyahoo.com
 
     Passphrase generator is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -29,6 +29,7 @@ class App(tkinter.Tk):
         self.title('Passphrase generator')
         self.geometry(f'{App.getAppWidth()}x{App.getAppHeight()}')
         self.wordList = {}
+        self.passphrase = ''
         self.numberOfWordsIntVar = tkinter.IntVar(master = self)
         self.passphraseFileNameStringVar = tkinter.StringVar(master = self)
         self.passphraseLabelStringVar = tkinter.StringVar(master = self)
