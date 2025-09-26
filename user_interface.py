@@ -1,3 +1,7 @@
+'''
+    User interface of Passphrase Generator.
+'''
+
 ''' Copyright (C) 2025 Avishek Gorai avishekgorai@myyahoo.com
 
     Passphrase generator is free software: you can redistribute it and/or modify
@@ -14,13 +18,12 @@
     along with Passphrase generator.  If not, see <https://www.gnu.org/licenses/>.
 '''
 
-import tkinter, math, random
+import tkinter, math, generator
 from tkinter import filedialog
 
-class App(tkinter.Tk):
-    '''I represent the Passphrase generator application.'''
-
-    __minimumNumberOfWords = 6
+class PassphraseGeneratorUserInterface(tkinter.Tk):
+    '''I represent the user interface of Passphrase generator.'''
+    
     __appHeight = 170
     __appWidth = 800
 
@@ -118,23 +121,6 @@ class App(tkinter.Tk):
         self.loadPassphraseFile(filedialog.askopenfilename())
         return self
 
-    def __generatePassphraseMethod(self):
-        passphrase = ''
-        for i in range(self.numberOfWords-1):
-            index = 0
-            for i in range(self.numberOfDice):
-                index = index * 10 + random.randint(1, 6)
-            passphrase = passphrase + self.wordList.get(index) + ' '
-
-        index = 0
-        for i in range(self.numberOfDice):
-            index = index * 10 + random.randint(1, 6)
-        passphrase = passphrase + self.wordList.get(index)
-
-        self.passphraseLabelStringVar.set(passphrase)
-        
-        return self
-
     @property
     def copyPassphraseMethod(self):
         '''This method is used to copy the passphrase.'''
@@ -146,49 +132,6 @@ class App(tkinter.Tk):
         return self
 
     @property
-    def numberOfDice(self):
-        '''Total number of dice.  This value is set automatically while the passphrase file is being loaded.'''
-        return self.__numberOfDice
-
-    @numberOfDice.setter
-    def numberOfDice(self, n):
-        self.__numberOfDice = n
-
-    @property
-    def numberOfWords(self):
-        '''Number of words.  App.getMinimumNumberOfWords() returns the default value.'''
-        return self.numberOfWordsIntVar.get()
-
-    @numberOfWords.setter
-    def numberOfWords(self, n):
-        self.numberOfWordsIntVar.set(n)
-
-    def loadPassphraseFile(self, filePath):
-        '''Loads passphrase file.  Returns self.'''
-        with open(filePath, 'r') as passphrase_file:
-            EOF = False
-            
-            line = passphrase_file.readline()
-            if line != '':
-                line_part = line.split()
-                self.numberOfDice = len(line_part[0])
-                self.wordList.setdefault(int(line_part[0]), line_part[1])
-            else:
-                EOF = True
-
-            while not EOF:
-                line = passphrase_file.readline()
-
-                if line != '':
-                    line_part = line.split()
-                    self.wordList.setdefault(int(line_part[0]), line_part[1])
-                else:
-                    EOF = True
-            self.passphraseFileNameStringVar.set(passphrase_file.name)
-
-        return self
-
-    @property
     def passphraseFileNameStringVar(self):
         '''Stores the passphrase file name.'''
         return self.__passphraseFileNameStringVar
@@ -196,15 +139,6 @@ class App(tkinter.Tk):
     @passphraseFileNameStringVar.setter
     def passphraseFileNameStringVar(self, string_variable):
         self.__passphraseFileNameStringVar = string_variable
-
-    @property
-    def wordList(self):
-        '''The words and dice combinations are stored here in a dictionary after reading from the passphrase file.'''
-        return self.__wordList
-
-    @wordList.setter
-    def wordList(self, dictionary):
-        self.__wordList = dictionary
         
     @property
     def generatePassphraseButton(self):
@@ -279,11 +213,6 @@ class App(tkinter.Tk):
         self.__copyButton = button
 
     @classmethod
-    def getMinimumNumberOfWords(cls):
-        '''Returns minimum number of words that is considered safe.'''
-        return cls.__minimumNumberOfWords
-
-    @classmethod
     def getAppHeight(cls):
         '''Returns height of the application window.'''
         return cls.__appHeight
@@ -293,5 +222,3 @@ class App(tkinter.Tk):
         '''Returns width of the application window.'''
         return cls.__appWidth
 
-
-App().run()
