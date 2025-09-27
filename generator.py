@@ -18,24 +18,43 @@
 
 import random
 
-MINIMUM_NUMBER_OF_WORDS      = 6
-DEFAULT_PASSPHRASE_FILE_NAME = 'eff_large_wordlist.txt'
-
 class PassphraseGenerator:
     '''Contains logic to generate passphrase.'''
 
+    __minimumNumberOfWords  = 6
+    __defaultPassphraseFile = 'eff_large_wordlist.txt'
+
     def __init__(self,
-                 passphraseFilePath = DEFAULT_PASSPHRASE_FILE_NAME,
-                 numberOfWords = MINIMUM_NUMBER_OF_WORDS):
-        self.numberOfWords = numberOfWords
-        self.passphraseFile = passphraseFile
+                 passphraseFilePath = None,
+                 numberOfWords = None):
+        if numberOfWords == None:
+            self.numberOfWords = PassphraseGenerator.getMinimumNumberOfWords()
+        else:
+            self.numberOfWords = numberOfWords
+            
+        if passphraseFilePath == None:
+            self.passphraseFile = PassphraseGenerator.getDefaultPassphraseFile()
+        else:
+            self.passphraseFile = passphraseFilePath
+
+    @classmethod
+    def getMinimumNumberOfWords(cls):
+        return cls.__minimumNumberOfWords
+
+    @classmethod
+    def getDefaultPassphraseFile(cls):
+        return cls.__defaultPassphraseFile
 
     def generatePassphrase(self,
-                           passphraseFilePath = DEFAULT_PASSPHRASE_FILE_NAME,
-                           numberOfWords = MINIMUM_NUMBER_OF_WORDS):
+                           passphraseFilePath = None,
+                           numberOfWords = None):
         '''Generates the passphrase.'''
-        self.passphraseFile = passphraseFilePath
-        self.numberOfWords = numberOfWords
+        if passphraseFilePath != None:
+            self.passphraseFile = passphraseFilePath
+
+        if numberOfWords != None:
+            self.numberOfWords = numberOfWords
+            
         return self.passphrase
 
     @property
@@ -61,8 +80,6 @@ class PassphraseGenerator:
         for i in range(self.numberOfDice):
             index = index * 10 + random.randint(1, 6)
         self.__passphrase = self.__passphrase + self.wordList.get(index)
-
-        self.passphraseLabelStringVar.set(passphrase)
         
         return self.__passphrase
     
@@ -77,31 +94,36 @@ class PassphraseGenerator:
 
     @property
     def passphraseFile(self):
-        '''The passphrase file.'''
+        '''The passphrase file.  Raises InvalidPassphraseFile if passphrase file format is invalid.'''
         return self.__passphraseFile
 
     @passphraseFile.setter
     def passphraseFile(self, filePath):
         with open(filePath, 'r') as passphrase_file:
-            EOF = False
-            
+            EOF_reached = False
+            wordList = {}
             line = passphrase_file.readline()
+
+            
             if line != '':
                 line_part = line.split()
-                self.numberOfDice = len(line_part[0])
-                self.wordList.setdefault(int(line_part[0]), line_part[1])
+                numberOfDice = len(line_part[0])
+                wordList.setdefault(int(line_part[0]), line_part[1])
             else:
-                EOF = True
-
-            while not EOF:
+                EOF_reached = True
+                
+            while not EOF_reached:
                 line = passphrase_file.readline()
 
                 if line != '':
                     line_part = line.split()
-                    self.wordList.setdefault(int(line_part[0]), line_part[1])
+                    wordList.setdefault(int(line_part[0]), line_part[1])
                 else:
-                    EOF = True
-        self.__passphraseFile = file
+                    EOF_reached = True
+
+        self.wordList = wordList
+        self.numberOfDice = numberOfDice
+        self.__passphraseFile = passphrase_file
 
     @property
     def wordList(self):
@@ -111,3 +133,12 @@ class PassphraseGenerator:
     @wordList.setter
     def wordList(self, dictionary):
         self.__wordList = dictionary
+
+class InvalidPassphraseFileError(Exception):
+    '''Passphrase file format is invalid.'''
+
+    def __init__(self, passphraseFileName):
+        self.passphraseFileName = passphraseFileName
+
+    
+        

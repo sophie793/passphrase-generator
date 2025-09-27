@@ -25,14 +25,13 @@ class PassphraseGeneratorUserInterface(tkinter.Tk):
     '''I represent the user interface of Passphrase generator.'''
     
     __appHeight = 170
-    __appWidth = 800
+    __appWidth  = 800
 
     def __init__(self):
         super().__init__()
+        self.passphraseGenerator = generator.PassphraseGenerator()
         self.title('Passphrase generator')
-        self.geometry(f'{App.getAppWidth()}x{App.getAppHeight()}')
-        self.wordList = {}
-        self.passphrase = ''
+        self.geometry(f'{PassphraseGeneratorUserInterface.getAppWidth()}x{PassphraseGeneratorUserInterface.getAppHeight()}')
         self.numberOfWordsIntVar = tkinter.IntVar(master = self)
         self.passphraseFileNameStringVar = tkinter.StringVar(master = self)
         self.passphraseLabelStringVar = tkinter.StringVar(master = self)
@@ -46,7 +45,7 @@ class PassphraseGeneratorUserInterface(tkinter.Tk):
         self.numberOfWordsLabel = tkinter.Label(self, text = 'Number of words')
         self.numberOfWordsSelector = tkinter.Spinbox(
                                             self,
-                                            from_ = App.getMinimumNumberOfWords(),
+                                            from_ = generator.PassphraseGenerator.getMinimumNumberOfWords(),
                                             to = math.inf,
                                             textvariable = self.numberOfWordsIntVar,
                                             wrap = False
@@ -62,7 +61,7 @@ class PassphraseGeneratorUserInterface(tkinter.Tk):
                                     text = 'Copy',
                                     command = self.copyPassphraseMethod
                                   )
-        self.loadPassphraseFile('eff_large_wordlist.txt')
+        self.passphraseFileNameStringVar.set(self.passphraseGenerator.passphraseFile.name)
 
         # Placing widgets
 
@@ -84,6 +83,15 @@ class PassphraseGeneratorUserInterface(tkinter.Tk):
         # Fifth row
         self.copyButton.place(relx = 0, rely = 4/5, relwidth = 1)
 
+    @property
+    def passphraseGenerator(self):
+        '''The actual passphrase generator.'''
+        return self.__passphraseGenerator
+
+    @passphraseGenerator.setter
+    def passphraseGenerator(self, generator):
+        self.__passphraseGenerator = generator
+
     def run(self):
         '''Runs the app by calling tkinter's mainloop.  Returns self.'''
         self.mainloop()
@@ -101,7 +109,14 @@ class PassphraseGeneratorUserInterface(tkinter.Tk):
     @property
     def generatePassphraseMethod(self):
         '''This method is used to generate passphrase.'''
-        return self.__generatePassphraseMethod      
+        return self.__generatePassphraseMethod
+
+    def __generatePassphraseMethod(self):
+        self.passphraseLabelStringVar.set(self.passphraseGenerator.generatePassphrase(
+            numberOfWords = self.numberOfWordsIntVar.get()
+        ))
+        return self
+        
 
     @property
     def passphraseLabelStringVar(self):
@@ -118,7 +133,8 @@ class PassphraseGeneratorUserInterface(tkinter.Tk):
         return self.__changePassphraseFileMethod
     
     def __changePassphraseFileMethod(self):
-        self.loadPassphraseFile(filedialog.askopenfilename())
+        self.passphraseGenerator.passphraseFile = filedialog.askopenfilename()
+        self.passphraseFileNameStringVar.set(self.passphraseGenerator.passphraseFile.name)
         return self
 
     @property
