@@ -61,7 +61,7 @@ class PassphraseGeneratorUserInterface(tkinter.Tk):
                                     text = 'Copy',
                                     command = self.copyPassphraseMethod
                                   )
-        self.passphraseFileNameStringVar.set(self.passphraseGenerator.passphraseFile.name)
+        self.passphraseFileNameStringVar.set(self.passphraseGenerator.passphraseFile)
 
         # Placing widgets
 
@@ -133,7 +133,7 @@ class PassphraseGeneratorUserInterface(tkinter.Tk):
         return self.__changePassphraseFileMethod
     
     def __changePassphraseFileMethod(self):
-        self.passphraseGenerator.passphraseFile = filedialog.askopenfilename()
+        self.passphraseGenerator.passphraseFilePath = filedialog.askopenfilename()
         self.passphraseFileNameStringVar.set(self.passphraseGenerator.passphraseFile.name)
         return self
 

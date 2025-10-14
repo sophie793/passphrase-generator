@@ -93,12 +93,12 @@ class PassphraseGenerator:
         self.__numberOfDice = n
 
     @property
-    def passphraseFile(self):
-        '''The passphrase file.  Raises InvalidPassphraseFile if passphrase file format is invalid.'''
-        return self.__passphraseFile
+    def passphraseFilePath(self):
+        '''The passphrase file path.  Setting this also loads file which is converted to the word list.  Raises InvalidPassphraseFile if passphrase file format is invalid.'''
+        return self.__passphraseFilePath
 
-    @passphraseFile.setter
-    def passphraseFile(self, filePath):
+    @passphraseFilePath.setter
+    def passphraseFilePath(self, filePath):
         with open(filePath, 'r') as passphrase_file:
             EOF_reached = False
             wordList = {}
@@ -123,7 +123,7 @@ class PassphraseGenerator:
 
         self.wordList = wordList
         self.numberOfDice = numberOfDice
-        self.__passphraseFile = passphrase_file
+        self.__passphraseFilePath = filePath
 
     @property
     def wordList(self):

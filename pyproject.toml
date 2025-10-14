@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passphrase-generator"
+version = "1.0"
+description = "A passphrase generator, because passwords are hard to remember."
+authors = [
+    { name = "Avishek Gorai", email = "avishekgorai@myyahoo.com" }
+]
+license = "GPL-3.0-or-later"
+
+[tool.setuptools]
+py-modules = [
+    "passphrase_generator",
+    "passphrase_generator_tester",
+    "passphrase_generator_user_interface"
+]
