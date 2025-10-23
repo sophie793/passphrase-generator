@@ -1,1 +1,4 @@
+*.egg-info/
+*.pkl
+__enamlcache__/
 __pycache__/

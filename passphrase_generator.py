@@ -16,41 +16,36 @@
     along with Passphrase generator.  If not, see <https://www.gnu.org/licenses/>.
 '''
 
-import random
+import random, pickle
 
 class PassphraseGenerator:
     '''Contains logic to generate passphrase.'''
 
     __minimumNumberOfWords  = 6
-    __defaultPassphraseFile = 'eff_large_wordlist.txt'
+    __wordListFile = 'eff_large_wordlist.pkl'
 
-    def __init__(self,
-                 passphraseFilePath = None,
-                 numberOfWords = None):
+    def __init__(self, numberOfWords = None):
         if numberOfWords == None:
             self.numberOfWords = PassphraseGenerator.getMinimumNumberOfWords()
         else:
             self.numberOfWords = numberOfWords
             
-        if passphraseFilePath == None:
-            self.passphraseFile = PassphraseGenerator.getDefaultPassphraseFile()
-        else:
-            self.passphraseFile = passphraseFilePath
+        with open(PassphraseGenerator.getWordListFile(), 'rb') as wordListFile:
+            self.wordList = pickle.load(wordListFile)
+            self.numberOfDice = 5
 
     @classmethod
     def getMinimumNumberOfWords(cls):
+        '''Minimum number of words that is considered safe.'''
         return cls.__minimumNumberOfWords
 
     @classmethod
-    def getDefaultPassphraseFile(cls):
-        return cls.__defaultPassphraseFile
+    def getWordListFile(cls):
+        '''The word list file.'''
+        return cls.__wordListFile
 
-    def generatePassphrase(self,
-                           passphraseFilePath = None,
-                           numberOfWords = None):
+    def generatePassphrase(self, numberOfWords = None):
         '''Generates the passphrase.'''
-        if passphraseFilePath != None:
-            self.passphraseFile = passphraseFilePath
 
         if numberOfWords != None:
             self.numberOfWords = numberOfWords
@@ -85,7 +80,7 @@ class PassphraseGenerator:
     
     @property
     def numberOfDice(self):
-        '''Total number of dice.  This value is set automatically while the passphrase file is being loaded.'''
+        '''Total number of dice.'''
         return self.__numberOfDice
 
     @numberOfDice.setter
@@ -93,46 +88,13 @@ class PassphraseGenerator:
         self.__numberOfDice = n
 
     @property
-    def passphraseFilePath(self):
-        '''The passphrase file path.  Setting this also loads file which is converted to the word list.  Raises InvalidPassphraseFile if passphrase file format is invalid.'''
-        return self.__passphraseFilePath
-
-    @passphraseFilePath.setter
-    def passphraseFilePath(self, filePath):
-        with open(filePath, 'r') as passphrase_file:
-            EOF_reached = False
-            wordList = {}
-            line = passphrase_file.readline()
-
-            
-            if line != '':
-                line_part = line.split()
-                numberOfDice = len(line_part[0])
-                wordList.setdefault(int(line_part[0]), line_part[1])
-            else:
-                EOF_reached = True
-                
-            while not EOF_reached:
-                line = passphrase_file.readline()
-
-                if line != '':
-                    line_part = line.split()
-                    wordList.setdefault(int(line_part[0]), line_part[1])
-                else:
-                    EOF_reached = True
-
-        self.wordList = wordList
-        self.numberOfDice = numberOfDice
-        self.__passphraseFilePath = filePath
-
-    @property
     def wordList(self):
         '''The words and dice combinations are stored here in a dictionary after reading from the passphrase file.'''
         return self.__wordList
 
     @wordList.setter
-    def wordList(self, dictionary):
-        self.__wordList = dictionary
+    def wordList(self, value):
+        self.__wordList = value
 
 class InvalidPassphraseFileError(Exception):
     '''Passphrase file format is invalid.'''

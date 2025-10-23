@@ -3,8 +3,9 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
+readme = { file = "README.org", content-type = "" }
+dynamic = ["version"]
 name = "passphrase-generator"
-version = "1.0"
 description = "A passphrase generator, because passwords are hard to remember."
 authors = [
     { name = "Avishek Gorai", email = "avishekgorai@myyahoo.com" }
