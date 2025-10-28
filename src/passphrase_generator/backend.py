@@ -30,7 +30,7 @@ class Generator:
             self.numberOfWords = Generator.getMinimumNumberOfWords()
         else:
             self.numberOfWords = numberOfWords
-            
+
         with resources.open_binary('passphrase_generator.data', Generator.getWordListFile()) as wordListFile:
             self.wordList = pickle.load(wordListFile)
             self.numberOfDice = 5
@@ -50,7 +50,7 @@ class Generator:
 
         if numberOfWords != None:
             self.numberOfWords = numberOfWords
-            
+
         return self.passphrase
 
     @property
@@ -76,11 +76,11 @@ class Generator:
         for i in range(self.numberOfDice):
             index = index * 10 + random.randint(1, 6)
         tmp_passphrase = tmp_passphrase + self.wordList.get(index)
-        
+
         self.__passphrase = tmp_passphrase
 
         return tmp_passphrase
-    
+
     @property
     def numberOfDice(self):
         '''Total number of dice.'''
@@ -98,4 +98,3 @@ class Generator:
     @wordList.setter
     def wordList(self, value):
         self.__wordList = value
-        
