@@ -1,4 +1,4 @@
-'''Passphrase generator backend tester.'''
+'''The entry point.'''
 
 ''' Copyright (C) 2025 Avishek Gorai avishekgorai@myyahoo.com
 
@@ -16,11 +16,14 @@
     along with Passphrase generator.  If not, see <https://www.gnu.org/licenses/>.
 '''
 
-import unittest, generator
+import enaml
+from enaml.qt.qt_application import QtApplication
 
-class PassphraseGeneratorTester(unittest.TestCase):
-    '''Passphrase generator tester class.'''
-    def setUp(self):
-        self.passphraseGenerator = generator.PassphraseGenerator()
+with enaml.imports():
+    from passphrase_generator import frontend as passphrase_generator_frontend
 
-unittest.main()
+app = QtApplication()
+view = passphrase_generator_frontend.UserInterface()
+view.show()
+app.start()
+

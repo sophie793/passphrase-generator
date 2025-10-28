@@ -17,8 +17,9 @@
 '''
 
 import random, pickle
+from importlib import resources
 
-class PassphraseGenerator:
+class Generator:
     '''Contains logic to generate passphrase.'''
 
     __minimumNumberOfWords  = 6
@@ -26,22 +27,22 @@ class PassphraseGenerator:
 
     def __init__(self, numberOfWords = None):
         if numberOfWords == None:
-            self.numberOfWords = PassphraseGenerator.getMinimumNumberOfWords()
+            self.numberOfWords = Generator.getMinimumNumberOfWords()
         else:
             self.numberOfWords = numberOfWords
             
-        with open(PassphraseGenerator.getWordListFile(), 'rb') as wordListFile:
+        with resources.open_binary('passphrase_generator.data', Generator.getWordListFile()) as wordListFile:
             self.wordList = pickle.load(wordListFile)
             self.numberOfDice = 5
 
     @classmethod
     def getMinimumNumberOfWords(cls):
-        '''Minimum number of words that is considered safe.'''
+        '''Returns minimum number of words that is considered safe.'''
         return cls.__minimumNumberOfWords
 
     @classmethod
     def getWordListFile(cls):
-        '''The word list file.'''
+        '''Returns the word list file.'''
         return cls.__wordListFile
 
     def generatePassphrase(self, numberOfWords = None):
@@ -64,19 +65,21 @@ class PassphraseGenerator:
     @property
     def passphrase(self):
         '''The generated passphrase.'''
-        self.__passphrase = ''
+        tmp_passphrase = ''
         for i in range(self.numberOfWords-1):
             index = 0
             for i in range(self.numberOfDice):
                 index = index * 10 + random.randint(1, 6)
-            self.__passphrase = self.__passphrase + self.wordList.get(index) + ' '
+            tmp_passphrase = tmp_passphrase + self.wordList.get(index) + ' '
 
         index = 0
         for i in range(self.numberOfDice):
             index = index * 10 + random.randint(1, 6)
-        self.__passphrase = self.__passphrase + self.wordList.get(index)
+        tmp_passphrase = tmp_passphrase + self.wordList.get(index)
         
-        return self.__passphrase
+        self.__passphrase = tmp_passphrase
+
+        return tmp_passphrase
     
     @property
     def numberOfDice(self):
@@ -89,18 +92,10 @@ class PassphraseGenerator:
 
     @property
     def wordList(self):
-        '''The words and dice combinations are stored here in a dictionary after reading from the passphrase file.'''
+        '''The words and dice combinations.'''
         return self.__wordList
 
     @wordList.setter
     def wordList(self, value):
         self.__wordList = value
-
-class InvalidPassphraseFileError(Exception):
-    '''Passphrase file format is invalid.'''
-
-    def __init__(self, passphraseFileName):
-        self.passphraseFileName = passphraseFileName
-
-    
         

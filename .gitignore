@@ -1,3 +1,4 @@
+TAGS*
 *.egg-info/
 *.pkl
 __enamlcache__/

@@ -1,20 +1,23 @@
-[build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"
-
 [project]
-readme = { file = "README.org", content-type = "" }
-dynamic = ["version"]
 name = "passphrase-generator"
-description = "A passphrase generator, because passwords are hard to remember."
+version = "0.1.0"
+description = "Passwords are hard to remember.  That's why Passphrase Generator."
 authors = [
-    { name = "Avishek Gorai", email = "avishekgorai@myyahoo.com" }
+    {name = "Avishek Gorai",email = "avishekgorai@myyahoo.com"}
 ]
-license = "GPL-3.0-or-later"
+license = {text = "GPL-v3-or-later"}
+readme = "README.org"
+requires-python = ">=3.13, <4"
+dependencies = [
+    "enaml (>=0.19.0,<0.20.0)",
+    "qtpy (>=2.4.3,<3.0.0)",
+    "pyqt6 (>=6.10.0,<7.0.0)"
+]
 
-[tool.setuptools]
-py-modules = [
-    "passphrase_generator",
-    "passphrase_generator_tester",
-    "passphrase_generator_user_interface"
-]
+[tool.poetry]
+packages = [{include = "passphrase_generator", from = "src"}]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
