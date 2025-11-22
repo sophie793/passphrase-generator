@@ -1,3 +1,6 @@
+[tool.poetry.scripts]
+passphrase_generator = "passphrase_generator:start"
+
 [project]
 name = "passphrase-generator"
 version = "0.1.0"
