@@ -1,7 +1,3 @@
-*~
-\#*\#
-TAGS*
-*.egg-info/
-*.pkl
+passphrase_generator.egg-info/
 __enamlcache__/
 __pycache__/
