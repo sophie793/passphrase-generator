@@ -25,7 +25,7 @@ def start():
     with enaml.imports():
         from passphrase_generator import frontend as passphrase_generator_frontend
 
-    app = QtApplication()
-    view = passphrase_generator_frontend.UserInterface()
-    view.show()
-    app.start()
+        app = QtApplication()
+        view = passphrase_generator_frontend.UserInterface()
+        view.show()
+        app.start()
