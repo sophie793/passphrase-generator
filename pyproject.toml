@@ -1,22 +1,21 @@
 [tool.poetry.scripts]
 passphrase_generator = "passphrase_generator:start"
 
+[tool.poetry]
+packages = [{include = "passphrase_generator.py", from = "."}]
+
 [project]
 name = "passphrase-generator"
 version = "0.1.0"
-description = "Passwords are hard to remember.  That's why Passphrase Generator."
+description = "Passwords are hard to remember, that's why passphrase generator."
 authors = [
     {name = "Avishek Gorai",email = "avishekgorai@myyahoo.com"}
 ]
-license = {text = "GPL-v3-or-later"}
+license = {text = "GPL-v3.0-or-later"}
 readme = "README.org"
-requires-python = ">=3.13, <4"
+requires-python = ">=3.13"
 dependencies = [
 ]
-
-[tool.poetry]
-packages = [{include = "passphrase_generator", from = "src"}]
-
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
