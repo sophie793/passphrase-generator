@@ -1,3 +1,6 @@
+[tool.poetry.scripts]
+passphrase_generator = "passphrase_generator:start"
+
 [tool.poetry]
 packages = [{include = "passphrase_generator.py", from = "."}]
 
@@ -13,7 +16,6 @@ readme = "README.org"
 requires-python = ">=3.13"
 dependencies = [
 ]
-
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
