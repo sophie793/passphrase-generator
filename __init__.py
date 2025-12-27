@@ -1,1 +1,0 @@
-'''A passphrase generator.'''
