@@ -7985,9 +7985,9 @@ class Generator:
 
         passphrase = ''
         for i in range(numberOfWords-1):
-            passphrase = passphrase + Generator.getWordList().get(self.throwNDice()) + ' '
+            passphrase = passphrase + Generator.getWordList().get(self.throwDice()) + ' '
 
-        passphrase = passphrase + Generator.getWordList().get(self.throwNDice())
+        passphrase = passphrase + Generator.getWordList().get(self.throwDice())
 
         return passphrase
 
