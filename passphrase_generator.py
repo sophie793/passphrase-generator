@@ -57,16 +57,16 @@ class UserInterface(tkinter.Tk):
                 self.numberOfWordsIntVar.get()
             )
         )
-        self.copyButton = tkinter.Button(
+        self.copyPassphraseButton = tkinter.Button(
             self,
-            text = 'Copy',
+            text = 'Copy passphrase',
             command = self.copyPassphraseToClipboard
         )
         self.numberOfWordsLabel.place(relx = 0, rely = 0, relwidth = 1/2)
         self.numberOfWordsSelector.place(relx = 1/2, rely = 0, relwidth = 1/2)
         self.passphraseLabel.place(relx = 0, rely = 1/4, relwidth = 1)
         self.generatePassphraseButton.place(relx = 0, rely = 2/4, relwidth = 1)
-        self.copyButton.place(relx = 0, rely = 3/4, relwidth = 1)
+        self.copyPassphraseButton.place(relx = 0, rely = 3/4, relwidth = 1)
 
     @property
     def passphraseGenerator(self):
@@ -152,13 +152,13 @@ class UserInterface(tkinter.Tk):
         self.__passphraseLabel = label
 
     @property
-    def copyButton(self):
+    def copyPassphraseButton(self):
         '''The copy button.'''
-        return self.__copyButton
+        return self.__copyPassphraseButton
 
-    @copyButton.setter
-    def copyButton(self, button):
-        self.__copyButton = button
+    @copyPassphraseButton.setter
+    def copyPassphraseButton(self, button):
+        self.__copyPassphraseButton = button
 
     @classmethod
     def getAppHeight(cls):
@@ -7973,15 +7973,13 @@ class Generator:
 
         return result
 
-    def generatePassphrase(self, n = None):
+    def generatePassphrase(self, numberOfWords = None):
         '''Returns a passphrase as a string.  Raises UnsafePassphraseLengthError if number of words is less than safe limit.'''
 
-        if n != None:
-            numberOfWords = n
-            if numberOfWords < Generator.getMinimumNumberOfWords():
-                raise UnsafePassphraseLengthError(f'Number of words in a passphrase should be greater than or equal to {Generator.getMinimumNumberOfWords()}.')
-        else:
+        if numberOfWords == None:
             numberOfWords = Generator.getMinimumNumberOfWords()
+        elif numberOfWords < Generator.getMinimumNumberOfWords():
+            raise UnsafePassphraseLengthError(f'Number of words in a passphrase should be greater than or equal to {Generator.getMinimumNumberOfWords()}.')
 
         passphrase = ''
         for index in range(numberOfWords-1):
