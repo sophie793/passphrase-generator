@@ -3,10 +3,5 @@ package = []
 
 [metadata]
 lock-version = "2.1"
-<<<<<<< HEAD
-python-versions = ">=3.13, <4"
-content-hash = "c6ff656f6ee4f8b6c1e186b773f5097defd6d1f65d282563747ba3ee093903ab"
-=======
 python-versions = ">=3.13"
 content-hash = "43c15d4b40e26b9dc4090308565270876da3b72ef2b9fa0bddbe4b344cfe177c"
->>>>>>> removing_enaml

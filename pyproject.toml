@@ -12,7 +12,6 @@ authors = [
     {name = "Avishek Gorai",email = "avishekgorai@myyahoo.com"}
 ]
 license = {text = "GPL-v3.0-or-later"}
-readme = "README.org"
 requires-python = ">=3.13"
 dependencies = [
 ]

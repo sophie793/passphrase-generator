@@ -7968,7 +7968,7 @@ class Generator:
         '''Returns a string which represents result of dice throws.'''
 
         result = ''
-        for i in range(Generator.getNumberOfDice()):
+        for index in range(Generator.getNumberOfDice()):
             result = result + str(random.randint(1, 6))
 
         return result
@@ -7984,7 +7984,7 @@ class Generator:
             numberOfWords = Generator.getMinimumNumberOfWords()
 
         passphrase = ''
-        for i in range(numberOfWords-1):
+        for index in range(numberOfWords-1):
             passphrase = passphrase + Generator.getWordList().get(self.throwDice()) + ' '
 
         passphrase = passphrase + Generator.getWordList().get(self.throwDice())
