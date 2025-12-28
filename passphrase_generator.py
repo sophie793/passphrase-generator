@@ -95,7 +95,7 @@ class UserInterface(tkinter.Tk):
         '''Generates and updates the passphrase in the UI.'''
         self.passphraseLabelStringVar.set(
             self.passphraseGenerator.generatePassphrase(
-                n = self.numberOfWordsIntVar.get()
+                numberOfWords = self.numberOfWordsIntVar.get()
             )
         )
         return self
