@@ -30,6 +30,12 @@ class UserInterface(tkinter.Tk):
     appWidth = 800
 
     def __init__(self):
+        def row(start_row = 0, *widgets):
+            '''Place widgets in a row'''
+            n = len(widgets) + 1
+            for widget in enumerate(widgets, start_row):
+                widget[1].place(rely = widget[0] / n)
+
         super().__init__()
         self.passphraseGenerator = Generator()
         self.title('Passphrase generator')
@@ -58,19 +64,25 @@ class UserInterface(tkinter.Tk):
             self,
             textvariable = self.passphraseLabelStringVar
         )
-        self.passphraseLabel.place(relx = 0, rely = 1/4, relwidth = 1)
+        self.passphraseLabel.place(relx = 0, relwidth = 1)
         self.generatePassphraseButton = tkinter.Button(
             self,
             text = 'Generate',
             command = self.generateAndUpdatePassphrase
         )
-        self.generatePassphraseButton.place(relx = 0, rely = 2/4, relwidth = 1)
+        self.generatePassphraseButton.place(relx = 0, relwidth = 1)
         self.copyPassphraseButton = tkinter.Button(
             self,
             text = 'Copy passphrase',
             command = self.copyPassphraseToClipboard
         )
-        self.copyPassphraseButton.place(relx = 0, rely = 3/4, relwidth = 1)
+        self.copyPassphraseButton.place(relx = 0, relwidth = 1)
+        row(
+            1,
+            self.passphraseLabel,
+            self.generatePassphraseButton,
+            self.copyPassphraseButton
+        )
 
     def run(self):
         self.mainloop()
