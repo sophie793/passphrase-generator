@@ -1,6 +1,6 @@
 '''A Passphrase Generator.'''
 
-''' Copyright (C) 2025 Avishek Gorai avishekgorai@myyahoo.com
+''' Copyright (C) 2025, 2026 Avishek Gorai avishekgorai@myyahoo.com
 
     Passphrase generator is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -25,74 +25,58 @@ def start():
 class UserInterface(tkinter.Tk):
     '''I represent the user interface of Passphrase generator.'''
 
-    __appHeight = 100
-    __appWidth  = 800
+    appHeight = 100
+
+    appWidth = 800
 
     def __init__(self):
         super().__init__()
         self.passphraseGenerator = Generator()
         self.title('Passphrase generator')
-        self.geometry(f'{UserInterface.getAppWidth()}x{UserInterface.getAppHeight()}')
-        self.numberOfWordsIntVar = tkinter.IntVar(master = self)
-        self.passphraseLabelStringVar = tkinter.StringVar(master = self)
+        self.geometry(f'{UserInterface.appWidth}x{UserInterface.appHeight}')
+        self.numberOfWordsIntVar = tkinter.IntVar(
+            master = self,
+            value = Generator.minimumNumberOfWords
+        )
+        self.passphraseLabelStringVar = tkinter.StringVar(
+            master = self,
+            value = self.passphraseGenerator.generatePassphrase(
+                self.numberOfWordsIntVar.get()
+            )
+        )
         self.numberOfWordsLabel = tkinter.Label(self, text = 'Number of words')
+        self.numberOfWordsLabel.place(relx = 0, rely = 0, relwidth = 1/2)
         self.numberOfWordsSelector = tkinter.Spinbox(
             self,
-            from_ = Generator.getMinimumNumberOfWords(),
+            from_ = Generator.minimumNumberOfWords,
             to = math.inf,
             textvariable = self.numberOfWordsIntVar,
             wrap = False
         )
+        self.numberOfWordsSelector.place(relx = 1/2, rely = 0, relwidth = 1/2)
         self.passphraseLabel = tkinter.Label(
             self,
             textvariable = self.passphraseLabelStringVar
         )
+        self.passphraseLabel.place(relx = 0, rely = 1/4, relwidth = 1)
         self.generatePassphraseButton = tkinter.Button(
             self,
             text = 'Generate',
             command = self.generateAndUpdatePassphrase
         )
-        self.passphraseLabelStringVar.set(
-            self.passphraseGenerator.generatePassphrase(
-                self.numberOfWordsIntVar.get()
-            )
-        )
+        self.generatePassphraseButton.place(relx = 0, rely = 2/4, relwidth = 1)
         self.copyPassphraseButton = tkinter.Button(
             self,
             text = 'Copy passphrase',
             command = self.copyPassphraseToClipboard
         )
-        self.numberOfWordsLabel.place(relx = 0, rely = 0, relwidth = 1/2)
-        self.numberOfWordsSelector.place(relx = 1/2, rely = 0, relwidth = 1/2)
-        self.passphraseLabel.place(relx = 0, rely = 1/4, relwidth = 1)
-        self.generatePassphraseButton.place(relx = 0, rely = 2/4, relwidth = 1)
         self.copyPassphraseButton.place(relx = 0, rely = 3/4, relwidth = 1)
 
-    @property
-    def passphraseGenerator(self):
-        '''The Passphrase Generator.'''
-        return self.__passphraseGenerator
-
-    @passphraseGenerator.setter
-    def passphraseGenerator(self, generator):
-        self.__passphraseGenerator = generator
-
     def run(self):
-        '''Runs the app by calling tkinter's mainloop.  Returns self.'''
         self.mainloop()
         return self
 
-    @property
-    def numberOfWordsIntVar(self):
-        '''Stores number of words.'''
-        return self.__numberOfWordsIntVar
-
-    @numberOfWordsIntVar.setter
-    def numberOfWordsIntVar(self, intVar):
-        self.__numberOfWordsIntVar = intVar
-
     def generateAndUpdatePassphrase(self):
-        '''Generates and updates the passphrase in the UI.'''
         self.passphraseLabelStringVar.set(
             self.passphraseGenerator.generatePassphrase(
                 numberOfWords = self.numberOfWordsIntVar.get()
@@ -100,80 +84,15 @@ class UserInterface(tkinter.Tk):
         )
         return self
 
-    @property
-    def passphraseLabelStringVar(self):
-        '''A string variable that stores the passphrase.'''
-        return self.__passphraseLabelStringVar
-
-    @passphraseLabelStringVar.setter
-    def passphraseLabelStringVar(self, string_var):
-        self.__passphraseLabelStringVar = string_var
-
     def copyPassphraseToClipboard(self):
-        '''Copies the passphrase to the clipboard.'''
         self.clipboard_clear()
         self.clipboard_append(self.passphraseLabelStringVar.get())
         return self
 
-    @property
-    def generatePassphraseButton(self):
-        '''Generates passphrase on clicking.'''
-        return self.__generatePassphraseButton
-
-    @generatePassphraseButton.setter
-    def generatePassphraseButton(self, button):
-        self.__generatePassphraseButton = button
-
-    @property
-    def numberOfWordsLabel(self):
-        '''Shows "Number of words".'''
-        return self.__numberOfWordsLabel
-
-    @numberOfWordsLabel.setter
-    def numberOfWordsLabel(self, label):
-        self.__numberOfWordsLabel = label
-
-    @property
-    def numberOfWordsSelector(self):
-        '''Used to select number of words.'''
-        return self.__numberOfWordsSelector
-
-    @numberOfWordsSelector.setter
-    def numberOfWordsSelector(self, spinner):
-        self.__numberOfWordsSelector = spinner
-
-    @property
-    def passphraseLabel(self):
-        '''Shows "Passphrase".'''
-        return self.__passphraseLabel
-
-    @passphraseLabel.setter
-    def passphraseLabel(self, label):
-        self.__passphraseLabel = label
-
-    @property
-    def copyPassphraseButton(self):
-        '''The copy button.'''
-        return self.__copyPassphraseButton
-
-    @copyPassphraseButton.setter
-    def copyPassphraseButton(self, button):
-        self.__copyPassphraseButton = button
-
-    @classmethod
-    def getAppHeight(cls):
-        '''Returns height of the application window.'''
-        return cls.__appHeight
-
-    @classmethod
-    def getAppWidth(cls):
-        '''Returns width of the application window.'''
-        return cls.__appWidth
-
 class Generator:
-    '''Contains logic to generate passphrase.'''
+    '''The logic to generate passphrase.'''
 
-    __wordList = {
+    wordList = {
         '11111': 'abacus',
         '11112': 'abdomen',
         '11113': 'abdominal',
@@ -7952,49 +7871,43 @@ class Generator:
         '66666': 'zoom'
     }
 
-    @classmethod
-    def getWordList(cls):
-        '''The word list.'''
-        return cls.__wordList
+    numberOfDice = 5
 
-    __minimumNumberOfWords = 6
+    minimumNumberOfWords = 6
 
-    @classmethod
-    def getMinimumNumberOfWords(cls):
-        '''Minimum number of words that is considered safe.'''
-        return cls.__minimumNumberOfWords
+    def generatePassphrase(
+            self,
+            numberOfWords = minimumNumberOfWords,
+            space = True,
+            digits = False
+    ):
+        def throwDice():
+            result = ''
+            for index in range(Generator.numberOfDice):
+                result = result + str(random.randint(1, 6))
 
-    def throwDice(self):
-        '''Returns a string which represents result of dice throws.'''
+            return result
 
-        result = ''
-        for index in range(Generator.getNumberOfDice()):
-            result = result + str(random.randint(1, 6))
+        if numberOfWords < Generator.minimumNumberOfWords:
+            raise UnsafePassphraseLengthError(f'Number of words in a passphrase should be greater than or equal to {Generator.minimumNumberOfWords}.')
+        else:
+            if space:
+                separator = ' '
+            else:
+                separator = '-'
 
-        return result
+            if digits:
+                pass
+            else:
+                digit = ''
 
-    def generatePassphrase(self, numberOfWords = None):
-        '''Returns a passphrase as a string.  Raises UnsafePassphraseLengthError if number of words is less than safe limit.'''
+            passphrase = ''
+            for index in range(numberOfWords-1):
+                passphrase = passphrase + Generator.wordList.get(throwDice()) + digit + separator + digit
 
-        if numberOfWords == None:
-            numberOfWords = Generator.getMinimumNumberOfWords()
-        elif numberOfWords < Generator.getMinimumNumberOfWords():
-            raise UnsafePassphraseLengthError(f'Number of words in a passphrase should be greater than or equal to {Generator.getMinimumNumberOfWords()}.')
-
-        passphrase = ''
-        for index in range(numberOfWords-1):
-            passphrase = passphrase + Generator.getWordList().get(self.throwDice()) + ' '
-
-        passphrase = passphrase + Generator.getWordList().get(self.throwDice())
+            passphrase = passphrase + Generator.wordList.get(throwDice()) + digit
 
         return passphrase
-
-    __numberOfDice = 5
-
-    @classmethod
-    def getNumberOfDice(cls):
-        '''Number of dice.'''
-        return cls.__numberOfDice
 
 class UnsafePassphraseLengthError(Exception):
     '''Unsafe passphrase length.'''
