@@ -77,9 +77,21 @@ class UserInterface(tkinter.Tk):
             command = self.copyPassphraseToClipboard
         )
         self.copyPassphraseButton.place(relx = 0, relwidth = 1)
+        self.spaceCheckbox = tkinter.Checkbutton(
+            text = 'Space',
+            state = 'active'
+        )
+        self.spaceCheckbox.place(relx = 0, relwidth = 1)
+        self.digitsCheckbox = tkinter.Checkbutton(
+            text = 'Digits',
+            state = 'active'
+        )
+        self.digitsCheckbox.place(relx = 0, relwidth = 1)
         row(
             1,
             self.passphraseLabel,
+            self.spaceCheckbox,
+            self.digitsCheckbox,
             self.generatePassphraseButton,
             self.copyPassphraseButton
         )
