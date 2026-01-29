@@ -15,6 +15,6 @@
 
 (defpackage passphrase-generator
   (:use common-lisp)
-  (:export *passphrase-length*
+  (:export *safe-number-of-words*
            generate-passphrase)
   (:documentation "A passphrase generator."))
