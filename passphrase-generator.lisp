@@ -18,6 +18,9 @@
 (defvar *safe-number-of-words* 6
   "Number of words that is considered safe.")
 
+(deftype safe-number-of-words-range ()
+  `(integer ,*safe-number-of-words* *))
+
 (defvar *word-list*
   (make-array
    (quote (6 6 6 6 6))
@@ -1322,20 +1325,25 @@
         ("zone" "zoning" "zookeeper" "zoologist" "zoology" "zoom")))))))
   "The word list.")
 
-(defun generate-passphrase (&optional &key (number-of-words *safe-number-of-words*))
+(defun generate-passphrase (&optional &key
+                                        (number-of-words *safe-number-of-words*)
+                                        allow-numbers
+                                        allow-specials
+                                        (separator #\space))
   "Returns a passphrase."
+  (check-type number-of-words safe-number-of-words-range)
+  (check-type allow-numbers (member t nil))
+  (check-type allow-specials (member t nil))
+  (check-type separator (member #\space #\- #\_))
   (let ((passphrase ""))
     (dotimes (index number-of-words passphrase)
       (setf passphrase
             (concatenate (quote string)
                          passphrase
                          (aref *word-list*
-                               (throw-dice)
-                               (throw-dice)
-                               (throw-dice)
-                               (throw-dice)
-                               (throw-dice))
-                         " ")))))
-
-(defun throw-dice ()
-  (random 6))
+                               (random 6)
+                               (random 6)
+                               (random 6)
+                               (random 6)
+                               (random 6))
+                         (string separator))))))
