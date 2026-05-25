@@ -16,11 +16,7 @@
 (in-package passphrase-generator)
 
 (defclass passphrase-generator-app ()
-  ((safe-number-of-words
-    :allocation :class
-    :initform 6
-    :documentation "Minimum number of words that is considered safe.")
-   (word-list
+  ((word-list
     :allocation :class
     :initform (make-array
                (quote (6 6 6 6 6))
@@ -1323,20 +1319,41 @@
                     ("zeppelin" "zero" "zestfully" "zesty" "zigzagged" "zipfile")
                     ("zipping" "zippy" "zips" "zit" "zodiac" "zombie")
                     ("zone" "zoning" "zookeeper" "zoologist" "zoology" "zoom")))))))
-    :documentation "The word list."))
-  (:documentation "The passphrase generator program."))
-
-(defvar main-app (make-instance (quote passphrase-generator-app))
-  "This instance will be used for passphrase generation.")
+    :documentation "The word list.")
+   (number-of-words
+    :type (integer 6 *)
+    :initform 6
+    :documentation "Number of words to output.")
+   (have-numbers
+    :type boolean
+    :initform nil
+    :documentation "Should the passphrase have numbers?")
+   (have-special-characters
+    :type boolean
+    :initform nil
+    :documentation "Should the passphrase have special characters?")
+   (separator
+    :initform #\space
+    :type (member #\space #\- #\_)
+    :documentation "Separator to be used in the passphrase."))
+  (:documentation "The passphrase generator."))
 
 (defgeneric generate (app &key number-of-words numbers special-characters separator)
   (:documentation "Generate passphrase message."))
 
 (defmethod generate ((app passphrase-generator-app) &key
-                                                      (number-of-words (slot-value app (quote safe-number-of-words)))
-                                                      (numbers nil)
-                                                      (special-characters nil)
-                                                      (separator #\space))
+                           (number-of-words (slot-value app (quote number-of-words)) number-of-words-supplied-p)
+                           (numbers (slot-value app (quote have-numbers)) numbers-supplied-p)
+                           (special-characters (slot-value app (quote have-special-characters)) special-characters-supplied-p)
+                           (separator (slot-value app (quote separator)) separator-supplied-p))
+  (if number-of-words-supplied-p
+      (setf (slot-value app (quote number-of-words)) number-of-words))
+  (if numbers-supplied-p
+      (setf (slot-value app (quote have-numbers)) numbers))
+  (if special-characters-supplied-p
+      (setf (slot-value app (quote have-special-characters)) special-characters))
+  (if separator-supplied-p
+      (setf (slot-value app (quote separator)) separator))
   (do ((index 1 (+ index 1))
        (passphrase "" (concatenate (quote string)
                                    passphrase
