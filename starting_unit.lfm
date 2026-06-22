@@ -1,0 +1,8 @@
+object startingForm: TstartingForm
+  Left = 296
+  Height = 240
+  Top = 250
+  Width = 320
+  Caption = 'Passphrase Generator'
+  LCLVersion = '4.8.0.0'
+end
