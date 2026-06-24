@@ -34,8 +34,10 @@ INTERFACE
             passphraseLabel: TLabel;
             numberOfWordsLabel: TLabel;
             numberOfWordsSelector: TSpinEdit;
+            PROCEDURE copyButtonClick(Sender: TObject);
+            PROCEDURE generateButtonClick(Sender: TObject);
         PRIVATE
-
+            passphraseGeneratorApp : PassphraseGenerator;
         PUBLIC
             CONSTRUCTOR create(the_owner : Tcomponent); OVERRIDE;
         END;
@@ -49,6 +51,18 @@ IMPLEMENTATION
 
     { TstartingForm }
 
+    PROCEDURE TstartingForm.copyButtonClick(Sender: TObject);
+
+    BEGIN
+
+    END;
+
+    PROCEDURE TstartingForm.generateButtonClick(Sender: TObject);
+
+    BEGIN
+        passphraseLabel.caption := passphraseGeneratorApp.generate(numberOfWordsSelector.value)
+    END;
+
     CONSTRUCTOR TstartingForm.create(the_owner : Tcomponent);
 
     VAR
@@ -59,6 +73,8 @@ IMPLEMENTATION
 
         natural_height := height DIV 4;
         natural_width := width;
+        passphraseGeneratorApp := PassphraseGenerator.create;
+        passphraseLabel.caption := passphraseGeneratorApp.generate();
 
         numberOfWordsLabel.height := natural_height;
         numberOfWordsLabel.width := width DIV 4;
@@ -66,6 +82,8 @@ IMPLEMENTATION
         numberOfWordsSelector.height := natural_height;
         numberOfWordsSelector.width := width * 3 DIV 4;
         numberOfWordsSelector.left := width DIV 4;
+        numberOfWordsSelector.minValue := minimum_safe_number_of_words;
+        numberOfWordsSelector.maxValue := maxint;
 
         generateButton.height := natural_height;
         generateButton.width := natural_width;

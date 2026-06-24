@@ -24,6 +24,7 @@ object startingForm: TstartingForm
     AutoSize = True
     Caption = 'Generate'
     TabOrder = 0
+    OnClick = generateButtonClick
   end
   object numberOfWordsLabel: TLabel
     AnchorSideLeft.Control = generateButton
@@ -64,6 +65,7 @@ object startingForm: TstartingForm
     AutoSize = True
     Caption = 'Copy'
     TabOrder = 2
+    OnClick = copyButtonClick
   end
   object passphraseLabel: TLabel
     AnchorSideLeft.Control = Owner
