@@ -55,10 +55,11 @@ VAR
 
 BEGIN
     generate := '';
-    FOR index := 1 TO number_of_words DO
+    FOR index := 1 TO number_of_words - 1 DO
     BEGIN
         generate := generate + word[random(6) + 1, random(6) + 1, random(6) + 1, random(6) + 1,  random(6) + 1] + ' '
-    END
+    END;
+        generate := generate + word[random(6) + 1, random(6) + 1, random(6) + 1, random(6) + 1,  random(6) + 1]
 END;
 
 FUNCTION PassphraseGenerator.generate(): string;

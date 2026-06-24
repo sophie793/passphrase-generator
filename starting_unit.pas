@@ -22,7 +22,7 @@ INTERFACE
 
     USES
         Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Spin,
-        passphrase_generator_class;
+        passphrase_generator_class, clipbrd;
 
     TYPE
 
@@ -38,8 +38,10 @@ INTERFACE
             PROCEDURE generateButtonClick(Sender: TObject);
         PRIVATE
             passphraseGeneratorApp : PassphraseGenerator;
+            aClipboard : Tclipboard;
         PUBLIC
             CONSTRUCTOR create(the_owner : Tcomponent); OVERRIDE;
+            DESTRUCTOR destroy; OVERRIDE;
         END;
 
     VAR
@@ -54,7 +56,7 @@ IMPLEMENTATION
     PROCEDURE TstartingForm.copyButtonClick(Sender: TObject);
 
     BEGIN
-
+        aClipboard.asText := passphraseLabel.caption
     END;
 
     PROCEDURE TstartingForm.generateButtonClick(Sender: TObject);
@@ -75,6 +77,7 @@ IMPLEMENTATION
         natural_width := width;
         passphraseGeneratorApp := PassphraseGenerator.create;
         passphraseLabel.caption := passphraseGeneratorApp.generate();
+        aClipboard := Tclipboard.create;
 
         numberOfWordsLabel.height := natural_height;
         numberOfWordsLabel.width := width DIV 4;
@@ -97,5 +100,14 @@ IMPLEMENTATION
         copyButton.width := natural_width;
         copyButton.top := height * 3 DIV 4
     END;
+
+    DESTRUCTOR TstartingForm.destroy;
+
+    BEGIN
+        INHERITED destroy;
+        passphraseGeneratorApp.destroy;
+        aClipboard.destroy
+    END;
+
 END.
 
