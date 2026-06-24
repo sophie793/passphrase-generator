@@ -1,8 +1,79 @@
 object startingForm: TstartingForm
   Left = 296
-  Height = 240
+  Height = 100
   Top = 250
-  Width = 320
+  Width = 800
   Caption = 'Passphrase Generator'
+  ClientHeight = 100
+  ClientWidth = 800
+  Constraints.MaxHeight = 100
+  Constraints.MaxWidth = 800
+  Constraints.MinHeight = 100
+  Constraints.MinWidth = 800
   LCLVersion = '4.8.0.0'
+  object generateButton: TButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = passphraseLabel
+    Left = 0
+    Height = 25
+    Top = 36
+    Width = 800
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    AutoSize = True
+    Caption = 'Generate'
+    TabOrder = 0
+  end
+  object numberOfWordsLabel: TLabel
+    AnchorSideLeft.Control = generateButton
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = numberOfWordsSelector
+    AnchorSideBottom.Control = generateButton
+    Left = 0
+    Height = 36
+    Top = 0
+    Width = 226
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    Caption = 'Numer of words'
+  end
+  object numberOfWordsSelector: TSpinEdit
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = generateButton
+    Left = 226
+    Height = 36
+    Top = 0
+    Width = 574
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    TabOrder = 1
+  end
+  object copyButton: TButton
+    AnchorSideTop.Control = passphraseLabel
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Side = asrBottom
+    Left = 0
+    Height = 39
+    Top = 61
+    Width = 800
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    AutoSize = True
+    Caption = 'Copy'
+    TabOrder = 2
+  end
+  object passphraseLabel: TLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideRight.Control = copyButton
+    AnchorSideRight.Side = asrBottom
+    Left = 0
+    Height = 0
+    Top = 61
+    Width = 800
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    Caption = 'passphraseLabel'
+  end
 end
