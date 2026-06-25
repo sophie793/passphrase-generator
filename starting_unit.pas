@@ -36,7 +36,7 @@ INTERFACE
             numberOfWordsSelector: TSpinEdit;
             PROCEDURE copyButtonClick(Sender: TObject);
             PROCEDURE generateButtonClick(Sender: TObject);
-        PRIVATE
+        STRICT PRIVATE
             passphraseGeneratorApp : PassphraseGenerator;
             aClipboard : Tclipboard;
         PUBLIC
