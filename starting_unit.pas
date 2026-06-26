@@ -79,26 +79,41 @@ IMPLEMENTATION
         passphraseLabel.caption := passphraseGeneratorApp.generate();
         aClipboard := Tclipboard.create;
 
-        numberOfWordsLabel.height := natural_height;
-        numberOfWordsLabel.width := width DIV 4;
+        WITH numberOfWordsLabel DO
+        BEGIN
+            height := natural_height;
+            width := self.width DIV 4
+        END;
 
-        numberOfWordsSelector.height := natural_height;
-        numberOfWordsSelector.width := width * 3 DIV 4;
-        numberOfWordsSelector.left := width DIV 4;
-        numberOfWordsSelector.minValue := minimum_safe_number_of_words;
-        numberOfWordsSelector.maxValue := maxint;
+        WITH numberOfWordsSelector DO
+        BEGIN
+            height := natural_height;
+            width := self.width * 3 DIV 4;
+            left := self.width DIV 4;
+            minValue := minimum_safe_number_of_words;
+            maxValue := maxint
+        END;
 
-        generateButton.height := natural_height;
-        generateButton.width := natural_width;
-        generateButton.top := height DIV 4;
+        WITH generateButton DO
+        BEGIN
+            height := natural_height;
+            width := natural_width;
+            top := self.height DIV 4
+        END;
 
-        passphraseLabel.height := natural_height;
-        passphraseLabel.width := natural_width;
-        passphraseLabel.top := height DIV 2;
+        WITH passphraseLabel DO
+        BEGIN
+            height := natural_height;
+            width := natural_width;
+            top := self.height DIV 2
+        END;
 
-        copyButton.height := natural_height;
-        copyButton.width := natural_width;
-        copyButton.top := height * 3 DIV 4
+        WITH copyButton DO
+        BEGIN
+            height := natural_height;
+            width := natural_width;
+            top := self.height * 3 DIV 4
+        END
     END;
 
     DESTRUCTOR TstartingForm.destroy;
