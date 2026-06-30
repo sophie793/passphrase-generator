@@ -119,7 +119,7 @@ IMPLEMENTATION
     DESTRUCTOR TstartingForm.destroy;
 
     BEGIN
-        INHERITED destroy;
+        INHERITED;
         passphraseGeneratorApp.destroy;
         aClipboard.destroy
     END;
