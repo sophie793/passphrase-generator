@@ -11,6 +11,8 @@ object startingForm: TstartingForm
   Constraints.MinHeight = 100
   Constraints.MinWidth = 800
   LCLVersion = '4.8.0.0'
+  OnClose = FormClose
+  OnCreate = FormCreate
   object generateButton: TButton
     AnchorSideLeft.Control = Owner
     AnchorSideRight.Control = Owner

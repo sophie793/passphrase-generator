@@ -29,19 +29,19 @@ INTERFACE
         { TstartingForm }
 
         TstartingForm = CLASS(TForm)
+        STRICT PRIVATE
+            passphraseGeneratorApp : PassphraseGenerator;
+            aClipboard : Tclipboard;
+        PUBLISHED
             copyButton: TButton;
             generateButton: TButton;
             passphraseLabel: TLabel;
             numberOfWordsLabel: TLabel;
             numberOfWordsSelector: TSpinEdit;
-            PROCEDURE copyButtonClick(Sender: TObject);
-            PROCEDURE generateButtonClick(Sender: TObject);
-        STRICT PRIVATE
-            passphraseGeneratorApp : PassphraseGenerator;
-            aClipboard : Tclipboard;
-        PUBLIC
-            CONSTRUCTOR create(the_owner : Tcomponent); OVERRIDE;
-            DESTRUCTOR destroy; OVERRIDE;
+            PROCEDURE copyButtonClick(Sender: TObject); VIRTUAL;
+            PROCEDURE formClose(Sender: TObject; VAR CloseAction: TCloseAction); VIRTUAL;
+            PROCEDURE formCreate(Sender: TObject); VIRTUAL;
+            PROCEDURE generateButtonClick(Sender: TObject); VIRTUAL;
         END;
 
     VAR
@@ -59,20 +59,19 @@ IMPLEMENTATION
         aClipboard.asText := passphraseLabel.caption
     END;
 
-    PROCEDURE TstartingForm.generateButtonClick(Sender: TObject);
+    PROCEDURE TstartingForm.formClose(Sender: TObject; VAR CloseAction: TCloseAction);
 
     BEGIN
-        passphraseLabel.caption := passphraseGeneratorApp.generate(numberOfWordsSelector.value)
+        passphraseGeneratorApp.free;
+        aClipboard.free
     END;
 
-    CONSTRUCTOR TstartingForm.create(the_owner : Tcomponent);
+    PROCEDURE TstartingForm.formCreate(Sender: TObject);
 
     VAR
         natural_height, natural_width : integer;
 
     BEGIN
-        INHERITED;
-
         natural_height := height DIV 4;
         natural_width := width;
         passphraseGeneratorApp := PassphraseGenerator.create;
@@ -116,13 +115,10 @@ IMPLEMENTATION
         END
     END;
 
-    DESTRUCTOR TstartingForm.destroy;
+    PROCEDURE TstartingForm.generateButtonClick(Sender: TObject);
 
     BEGIN
-        INHERITED destroy;
-        passphraseGeneratorApp.destroy;
-        aClipboard.destroy
+        passphraseLabel.caption := passphraseGeneratorApp.generate(numberOfWordsSelector.value)
     END;
-
 END.
 
