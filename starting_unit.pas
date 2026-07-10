@@ -21,7 +21,7 @@ UNIT starting_unit;
 INTERFACE
 
     USES
-        Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Spin,
+        classes, sysutils, forms, controls, graphics, dialogs, stdctrls, spin,
         passphrase_generator_class, clipbrd;
 
     TYPE

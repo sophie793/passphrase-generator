@@ -1,16 +1,17 @@
 object startingForm: TstartingForm
   Left = 296
-  Height = 100
+  Height = 125
   Top = 250
-  Width = 800
+  Width = 1000
   Caption = 'Passphrase Generator'
-  ClientHeight = 100
-  ClientWidth = 800
-  Constraints.MaxHeight = 100
-  Constraints.MaxWidth = 800
-  Constraints.MinHeight = 100
-  Constraints.MinWidth = 800
-  LCLVersion = '4.8.0.0'
+  ClientHeight = 125
+  ClientWidth = 1000
+  Constraints.MaxHeight = 125
+  Constraints.MaxWidth = 1000
+  Constraints.MinHeight = 125
+  Constraints.MinWidth = 1000
+  DesignTimePPI = 120
+  LCLVersion = '4.4.0.0'
   OnClose = FormClose
   OnCreate = FormCreate
   object generateButton: TButton
@@ -20,7 +21,7 @@ object startingForm: TstartingForm
     AnchorSideBottom.Control = passphraseLabel
     Left = 0
     Height = 25
-    Top = 36
+    Top = 45
     Width = 800
     Anchors = [akTop, akLeft, akRight, akBottom]
     AutoSize = True
@@ -45,7 +46,7 @@ object startingForm: TstartingForm
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = generateButton
-    Left = 226
+    Left = 282
     Height = 36
     Top = 0
     Width = 574
@@ -61,7 +62,7 @@ object startingForm: TstartingForm
     AnchorSideBottom.Side = asrBottom
     Left = 0
     Height = 39
-    Top = 61
+    Top = 76
     Width = 800
     Anchors = [akTop, akLeft, akRight, akBottom]
     AutoSize = True
@@ -75,7 +76,7 @@ object startingForm: TstartingForm
     AnchorSideRight.Side = asrBottom
     Left = 0
     Height = 0
-    Top = 61
+    Top = 76
     Width = 800
     Anchors = [akTop, akLeft, akRight, akBottom]
     Caption = 'passphraseLabel'
