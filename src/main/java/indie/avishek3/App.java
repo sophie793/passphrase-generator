@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Avishek Gorai
+/* Copyright (C) 2026 avishek3 <avishek3@myyahoo.com>
  *
  * passphrase_generator is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,35 +14,25 @@
  * along with passphrase_generator.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package avishek.gorai;
+package indie.avishek3;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 
-/**
- * JavaFX App
- */
 public class App extends Application {
+    int s;
 
     @Override
     public void start(Stage stage) throws IOException {
-        Scene scene = new Scene(loadFXML("primary.fxml"), 640, 480);
-        stage.setScene(scene);
-        stage.show();
-    }
+        var resource = getClass().getResource("primary.fxml");
+	var fxmlLoader = new FXMLLoader(resource);
+        var aScene = new Scene(fxmlLoader.load(), 640, 480);
 
-    private Parent loadFXML(String fxml) throws IOException {
-        var resource = getClass().getResource(fxml);
-        if (resource == null) {
-            throw new IOException("Cant find FXML file.");
-        }
-        var fxmlLoader = new FXMLLoader(resource);
-        return fxmlLoader.load();
+        stage.setScene(aScene);
+        stage.show();
     }
 
     public static void main(String[] args) {

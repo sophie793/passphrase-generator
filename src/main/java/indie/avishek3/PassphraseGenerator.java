@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Avishek Gorai
+/* Copyright (C) 2026 avishek3 <avishek3@myyahoo.com>
  *
  * passphrase_generator is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,12 +14,20 @@
  * along with passphrase_generator.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package avishek.gorai;
+package indie.avishek3;
 
 class PassphraseGenerator {
-    static int safe_minimum_length = 6;
+    private static int safe_minimum_length = 6;
 
-    String generate(int number_of_words, boolean word_separator, boolean special_characters, boolean numbers) {
+    static int getSafeMinimumPassphraseLength() {
+        return PassphraseGenerator.safe_minimum_length;
+    }
+
+    String generate(int number_of_words, char word_separator, boolean special_characters, boolean numbers) {
         return "A passphrase";
+    }
+
+    String generate() {
+        return this.generate(PassphraseGenerator.getSafeMinimumPassphraseLength(), '-', true, true);
     }
 }
