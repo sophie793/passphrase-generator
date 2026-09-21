@@ -63,7 +63,7 @@
         <version>3.8.0</version>
         <configuration>
           <compilerArgs>
-
+            <arg>-Xplugin:BadJava</arg>
           </compilerArgs>
           <annotationProcessorPaths>
             <path>

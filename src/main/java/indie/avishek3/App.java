@@ -23,11 +23,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class App extends Application {
-    int s;
-
     @Override
     public void start(Stage stage) throws IOException {
-        var resource = getClass().getResource("primary.fxml");
+        var resource = this.getClass().getResource("primary.fxml");
 	var fxmlLoader = new FXMLLoader(resource);
         var aScene = new Scene(fxmlLoader.load(), 640, 480);
 
@@ -36,6 +34,6 @@ public class App extends Application {
     }
 
     public static void main(String[] args) {
-        launch();
+        App.launch();
     }
 }
