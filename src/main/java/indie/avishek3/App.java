@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 avishek3 <avishek3@myyahoo.com>
+/* Copyright (C) 2026 Avishek Gorai <avishek3@myyahoo.com>
  *
  * passphrase_generator is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
