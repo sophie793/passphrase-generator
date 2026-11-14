@@ -14,7 +14,7 @@
  * along with passphrase_generator.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package indie.avishek3;
+package indie.avishekThree;
 
 class PassphraseGenerator {
     private static int safe_minimum_length = 6;

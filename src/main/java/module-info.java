@@ -1,7 +1,7 @@
-module indie.avishek3 {
+module indie.avishekThree {
     requires javafx.controls;
     requires javafx.fxml;
 
-    opens indie.avishek3 to javafx.fxml;
-    exports indie.avishek3;
+    opens indie.avishekThree to javafx.fxml;
+    exports indie.avishekThree;
 }

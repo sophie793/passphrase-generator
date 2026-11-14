@@ -16,7 +16,7 @@
     <url>https://codeberg.org/avishek3/passphrase-generator.git</url>
 
     <properties>
-        <javafx.version>26</javafx.version>
+        <javafx.version>27.0.1</javafx.version>
     </properties>
 
     <profiles>
@@ -74,7 +74,7 @@
                     <execution>
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>indie.avishek3/indie.avishek3.App</mainClass>
+                            <mainClass>indie.avishekThree/indie.avishekThree.App</mainClass>
                             <options>
                                 <option>--enable-native-access=javafx.graphics</option>
                             </options>

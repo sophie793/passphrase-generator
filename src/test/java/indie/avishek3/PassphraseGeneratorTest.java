@@ -1,4 +1,4 @@
-package indie.avishek3;
+package indie.avishekThree;
 
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.Assertions;

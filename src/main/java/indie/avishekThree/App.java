@@ -14,7 +14,7 @@
  * along with passphrase_generator.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package indie.avishek3;
+package indie.avishekThree;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
