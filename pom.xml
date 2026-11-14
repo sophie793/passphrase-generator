@@ -5,7 +5,7 @@
     <parent>
         <groupId>indie.avishek3</groupId>
         <artifactId>java-parent-project</artifactId>
-        <version>0.1.1</version>
+        <version>1.0.0</version>
     </parent>
 
     <groupId>indie.avishek3</groupId>
