@@ -13,7 +13,7 @@
     <version>1.0-SNAPSHOT</version>
     <name>passphrase-generator</name>
     <description>An app to generate passphrases.</description>
-    <url>https://codeberg.org/avishek3/</url>
+    <url>https://codeberg.org/avishek3/passphrase-generator.git</url>
 
     <properties>
         <javafx.version>26</javafx.version>
