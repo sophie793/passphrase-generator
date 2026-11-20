@@ -3,12 +3,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>indie.avishek3</groupId>
+        <groupId>indie.dev.avishek</groupId>
         <artifactId>java-parent-project</artifactId>
         <version>1.0.0</version>
     </parent>
 
-    <groupId>indie.avishek3</groupId>
     <artifactId>passphrase-generator</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>passphrase-generator</name>
@@ -74,7 +73,7 @@
                     <execution>
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>indie.avishekThree/indie.avishekThree.App</mainClass>
+                            <mainClass>avishek.app/indie.dev.avishek.App</mainClass>
                             <options>
                                 <option>--enable-native-access=javafx.graphics</option>
                             </options>
