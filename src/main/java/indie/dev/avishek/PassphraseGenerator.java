@@ -16,18 +16,39 @@
 
 package indie.dev.avishek;
 
-class PassphraseGenerator {
-    private static int safe_minimum_length = 6;
+import java.util.Set;
 
-    static int getSafeMinimumPassphraseLength() {
+public class PassphraseGenerator {
+    protected static int safe_minimum_length = 6;
+    protected static String[][][][][] wordTable;
+    protected static int numberOfDice = 5;
+
+    public static int getSafeMinimumPassphraseLength() {
         return PassphraseGenerator.safe_minimum_length;
     }
 
-    String generate(int number_of_words, char word_separator, boolean special_characters, boolean numbers) {
+    public String generate(int numberOfWords, char wordSeparator, boolean useSpecialCharacters, boolean useNumbers) {
+        var validWordSeparators = Set.<Character>of('-', ' ', '_');
+        if (numberOfWords < PassphraseGenerator.getSafeMinimumPassphraseLength()) {
+            throw new IllegalArgumentException("Number of words must be greater than or equal to " + PassphraseGenerator.getSafeMinimumPassphraseLength() + ".");
+        }
+        
+        if (!validWordSeparators.contains(wordSeparator)) {
+            throw new IllegalArgumentException("Word separator must be one of the valid separators.");
+        }
+        
         return "A passphrase";
     }
 
-    String generate() {
+    public String generate() {
         return this.generate(PassphraseGenerator.getSafeMinimumPassphraseLength(), '-', true, true);
+    }
+
+    protected static String[][][][][] getWordTable() {
+        return PassphraseGenerator.wordTable;
+    }
+
+    protected static int getNumberOfDice() {
+        return PassphraseGenerator.numberOfDice;
     }
 }

@@ -16,24 +16,32 @@
 
 package indie.dev.avishek;
 
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
-import java.io.IOException;
+import java.awt.Dimension;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
-public class App extends Application {
-    @Override
-    public void start(Stage stage) throws IOException {
-        var resource = this.getClass().getResource("primary.fxml");
-	var fxmlLoader = new FXMLLoader(resource);
-        var aScene = new Scene(fxmlLoader.load(), 640, 480);
-
-        stage.setScene(aScene);
-        stage.show();
+public class App extends JFrame {
+    protected Dimension theDimension;
+    
+    public App() {
+        super("Passphrase Generator");
+        this.setDimension(new Dimension(800, 100));
+        this.setSize(this.getDimension());
+        this.setVisible(true);
+        this.setResizable(false);
+        this.setDefaultCloseOperation(App.EXIT_ON_CLOSE);
+    }
+    
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new App());
     }
 
-    public static void main(String[] args) {
-        App.launch();
+    protected Dimension getDimension() {
+        return this.theDimension;
+    }
+
+    protected App setDimension(Dimension aDimension) {
+        this.theDimension = aDimension;
+        return this;
     }
 }

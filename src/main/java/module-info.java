@@ -1,7 +1,4 @@
 module avishek.app {
-    requires javafx.controls;
-    requires javafx.fxml;
-
-    opens indie.dev.avishek to javafx.fxml;
+    requires java.desktop;
     exports indie.dev.avishek;
 }
