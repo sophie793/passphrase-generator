@@ -5,7 +5,7 @@
     <parent>
         <groupId>indie.dev.avishek</groupId>
         <artifactId>java-parent-project</artifactId>
-        <version>1.0.4</version>
+        <version>1.0.5</version>
     </parent>
 
     <artifactId>passphrase-generator</artifactId>
@@ -32,9 +32,8 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
-                <version>3.7.0</version>
                 <configuration>
-                    <mainClass>avishek.app/indie.dev.avishek.App</mainClass>
+                    <mainClass>avishek.app/indie.dev.avishek.passphrase.generator.App</mainClass>
                 </configuration>
             </plugin>
         </plugins>
