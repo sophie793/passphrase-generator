@@ -18,10 +18,6 @@ package passphrase.generator;
 
 import java.util.Set;
 import indie.dev.avishek.utility.BadMath;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.net.URISyntaxException;
-import java.nio.file.Path;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -32,7 +28,7 @@ public class Generator {
     protected static Set<Character> validWordSeparators = Set.of('-', ' ', '_');
     
     static {
-        try(var theFile = new Scanner(Path.of(Generator.class.getResource("word-list.txt").toURI()));) {
+        try(var theFile = new Scanner(Generator.class.getResourceAsStream("word-list.txt"))) {
             while (theFile.hasNext()) {
                 var diceThrows = theFile.nextInt();
                 var word = theFile.nextLine().trim();
@@ -53,15 +49,6 @@ public class Generator {
                 wordTable[first - 1][second - 1][third - 1][fourth - 1][fifth - 1] = word;
             }
         } 
-        catch (FileNotFoundException ex) {
-            
-        } 
-        catch (URISyntaxException ex) {
-            
-        }
-        catch (IOException ex) {
-            
-        }
     }
 
     public static int getSafeMinimumPassphraseLength() {
