@@ -1,8 +1,8 @@
-package indie.dev.avishek.passphrase.generator;
+package passphrase.generator.test;
 
 import indie.dev.avishek.utility.BadMath;
 import org.junit.jupiter.api.*;
-import org.junit.jupiter.api.Assertions;
+import passphrase.generator.Generator;
 
 class PassphraseGeneratorTest {
     @Test

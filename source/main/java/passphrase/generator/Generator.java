@@ -14,7 +14,7 @@
  * along with passphrase_generator.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package indie.dev.avishek.passphrase.generator;
+package passphrase.generator;
 
 import java.util.Set;
 import indie.dev.avishek.utility.BadMath;
@@ -35,7 +35,7 @@ public class Generator {
         try(var theFile = new Scanner(Path.of(Generator.class.getResource("word-list.txt").toURI()));) {
             while (theFile.hasNext()) {
                 var diceThrows = theFile.nextInt();
-                var word = theFile.nextLine();
+                var word = theFile.nextLine().trim();
                 
                 var fifth = diceThrows % 10;
                 diceThrows = diceThrows / 10;
@@ -85,7 +85,7 @@ public class Generator {
                 randomGenerator.nextInt(6), 
                 randomGenerator.nextInt(6), 
                 randomGenerator.nextInt(6), 
-                randomGenerator.nextInt(6)));
+                randomGenerator.nextInt(6))).append(wordSeparator);
         }
         
         thePassphrase.append(Generator.getWord(
@@ -110,7 +110,7 @@ public class Generator {
         return Generator.numberOfDice;
     }
     
-    protected static Set getValidWordSeparators() {
+    public static Set getValidWordSeparators() {
         return Generator.validWordSeparators;
     }
 }

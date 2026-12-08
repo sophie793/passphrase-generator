@@ -14,27 +14,26 @@
  * along with passphrase_generator.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package indie.dev.avishek.passphrase.generator;
+package passphrase.generator;
 
-import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JSpinner;
-import javax.swing.SpinnerNumberModel;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 
 public class App extends JFrame {
     protected JButton generatePassphrase;
     protected JSpinner numberOfWordsField;
     protected JLabel numberOfWordsLabel, passphrase;
+    protected JComboBox<Character> separatorSelector;
+    protected JCheckBox useSpecialCharacters, useNumbers;
+    protected Generator passphraseGenerator;
         
     public App() {
         super("Passphrase Generator");
+        this.setPassphraseGenerator(new Generator());
         this.setGeneratePassphrase(new JButton("Generate"));
-        this.setNumberOfWords(new JLabel("Number of words"));
+        this.setNumberOfWordsLabel(new JLabel("Number of words"));
         this.setNumberOfWordsField(
             new JSpinner(
                 new SpinnerNumberModel(
@@ -45,20 +44,38 @@ public class App extends JFrame {
                 )
             )
         );
+        this.setPassphrase(new JLabel());
+        this.setUseNumbers(new JCheckBox("Use numbers"));
+        this.setUseSpecialCharacters(new JCheckBox("Use special characters"));
+        
+        this.getUseNumbers().setSelected(false);
+        this.getUseSpecialCharacters().setSelected(false);
         
         this.getGeneratePassphrase().addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-               
+               App.this.getPassphrase().setText(
+                    App.this.getPassphraseGenerator().generate(
+                        (int)App.this.getNumberOfWordsField().getValue(),
+                        ' ',
+                        App.this.getUseSpecialCharacters().isSelected(),
+                        App.this.getUseNumbers().isSelected()
+                    )
+               );
             }
         });
-        this.setLayout(new GridBagLayout());
-        this.add(this.getNumberOfWords());
-        this.add(this.getNumberOfWordsField());
+        this.setLayout(new GridLayout(0, 1));
+        var inputPanel = new JPanel();
+        inputPanel.setLayout(new GridLayout(1, 0));
+        inputPanel.add(this.getNumberOfWordsLabel());
+        inputPanel.add(this.getNumberOfWordsField());
+        this.add(inputPanel);
         this.add(this.getGeneratePassphrase());
-        this.setSize(500, 200);
+        this.add(this.getPassphrase());
+        this.setSize(700, 100);
         this.setVisible(true);
         this.setResizable(false);
+        this.getGeneratePassphrase().doClick();
         this.setDefaultCloseOperation(App.EXIT_ON_CLOSE);
     }
     
@@ -83,11 +100,11 @@ public class App extends JFrame {
         this.numberOfWordsField = numberOfWordsField;
     }
 
-    protected JLabel getNumberOfWords() {
+    protected JLabel getNumberOfWordsLabel() {
         return numberOfWordsLabel;
     }
 
-    protected App setNumberOfWords(JLabel numberOfWords) {
+    protected App setNumberOfWordsLabel(JLabel numberOfWords) {
         this.numberOfWordsLabel = numberOfWords;
         return this;
     }
@@ -98,6 +115,42 @@ public class App extends JFrame {
 
     protected App setPassphrase(JLabel passphrase) {
         this.passphrase = passphrase;
+        return this;
+    }
+
+    protected JComboBox getSeparatorSelector() {
+        return separatorSelector;
+    }
+
+    protected App setSeparatorSelector(JComboBox<Character> separator) {
+        this.separatorSelector = separator;
+        return this;
+    }
+
+    protected JCheckBox getUseSpecialCharacters() {
+        return useSpecialCharacters;
+    }
+
+    protected App setUseSpecialCharacters(JCheckBox useSpecialCharacters) {
+        this.useSpecialCharacters = useSpecialCharacters;
+        return this;
+    }
+
+    protected JCheckBox getUseNumbers() {
+        return useNumbers;
+    }
+
+    protected App setUseNumbers(JCheckBox useNumbers) {
+        this.useNumbers = useNumbers;
+        return this;
+    }
+
+    protected Generator getPassphraseGenerator() {
+        return passphraseGenerator;
+    }
+
+    protected App setPassphraseGenerator(Generator passphraseGenerator) {
+        this.passphraseGenerator = passphraseGenerator;
         return this;
     }
 }
