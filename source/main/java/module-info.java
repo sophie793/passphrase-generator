@@ -1,5 +1,5 @@
-module avishek.app {
+module sophie.app {
     requires java.desktop;
-    requires avishek.utilities;
+    requires sophie.utilities;
     exports passphrase.generator;
 }

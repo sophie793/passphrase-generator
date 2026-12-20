@@ -1,6 +1,6 @@
 package passphrase.generator.test;
 
-import indie.dev.avishek.utility.BadMath;
+import sophie.utility.BadMath;
 import org.junit.jupiter.api.*;
 import passphrase.generator.Generator;
 

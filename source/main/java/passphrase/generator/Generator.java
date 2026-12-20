@@ -17,7 +17,7 @@
 package passphrase.generator;
 
 import java.util.Set;
-import indie.dev.avishek.utility.BadMath;
+import sophie.utility.BadMath;
 import java.util.Random;
 import java.util.Scanner;
 
