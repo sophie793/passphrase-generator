@@ -12,7 +12,7 @@
     <version>1.0.0</version>
     <name>passphrase-generator</name>
     <description>An app to generate passphrases.</description>
-    <url>https://codeberg.org/avishek3/passphrase-generator.git</url>
+    <url>https://github.com/sophie793/passphrase-generator</url>
     
     <properties>
         <starting.class>passphrase.generator.App</starting.class>
@@ -24,26 +24,8 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>avishek.app/${starting.class}</mainClass>
+                    <mainClass>sophie.app/${starting.class}</mainClass>
                 </configuration>
-            </plugin>
-            <plugin>
-                <artifactId>maven-shade-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
-                        <configuration>
-                            <transformers>
-                                <transformer  implementation = "org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>passphrase.generator.App</mainClass>
-                                </transformer>
-                            </transformers>
-                        </configuration>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>
